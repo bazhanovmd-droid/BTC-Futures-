@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BTC Futures" />
+  <meta id="theme-color-meta" name="theme-color" content="#e2e6ec" />
+  <title>BTC Futures Pro</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(160deg, #eef1f5 0%, #dde2ea 48%, #cfd6e0 100%);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(148, 163, 184, 0.42);
+      --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --sub-bg: rgba(241, 245, 249, 0.85);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --nav-bg: rgba(248, 250, 252, 0.9);
+      --chart-grid: rgba(100, 116, 139, 0.18);
+      --chart-line: #0284c7;
+      --chart-fill: rgba(2, 132, 199, 0.16);
+    }
+
+    body[data-theme="milk"] {
+      --bg-grad: linear-gradient(165deg, #fdfbf7 0%, #f6f1e7 55%, #ede5d8 100%);
+      --card-bg: rgba(255, 253, 249, 0.86);
+      --card-border: rgba(180, 165, 145, 0.36);
+      --sub-bg: rgba(247, 242, 233, 0.9);
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --text-soft: #78716c;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.11);
+      --nav-bg: rgba(253, 251, 247, 0.92);
+      --chart-line: #b45309;
+      --chart-fill: rgba(180, 83, 9, 0.14);
+    }
+
+    body[data-theme="white"] {
+      --bg-grad: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --sub-bg: #f8fafc;
+      --text-main: #090d16;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --chart-line: #2563eb;
+      --chart-fill: rgba(37, 99, 235, 0.12);
+    }
+
+    body[data-theme="blue"] {
+      --bg-grad: linear-gradient(160deg, #eff6ff 0%, #dbeafe 52%, #bfdbfe 100%);
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(96, 165, 250, 0.38);
+      --sub-bg: rgba(239, 246, 255, 0.88);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-soft: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.12);
+      --nav-bg: rgba(239, 246, 255, 0.92);
+      --chart-line: #1d4ed8;
+      --chart-fill: rgba(29, 78, 216, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .btc-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.3);
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .dot.demo {
+      background: var(--amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--card-border);
+      background: var(--sub-bg);
+      color: var(--text-main);
+      border-radius: 10px;
+      height: 34px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .theme-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(15, 23, 42, 0.25);
+      background: linear-gradient(135deg, #f1f5f9, #cbd5e1);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+
+    /* Price hero */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-big {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .metric-box {
+      background: var(--sub-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 9px;
+    }
+
+    .metric-lbl {
+      font-size: 10px;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+    }
+
+    .metric-val {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Chart */
+    .chart-wrap {
+      margin-top: 12px;
+      background: var(--sub-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 145px;
+      display: block;
+    }
+
+    /* Levels */
+    .levels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .level-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--sub-bg);
+      border: 1px solid var(--card-border);
+      font-size: 13px;
+    }
+
+    .level-price {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Setups */
+    .setup-card {
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--sub-bg);
+    }
+
+    .setup-card:last-child { margin-bottom: 0; }
+
+    .setup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+      font-size: 12px;
+    }
+
+    .setup-cell span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .setup-cell strong {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    .btn-primary.short { background: var(--red); }
+    .btn-primary.long { background: var(--green); }
+
+    /* Calculator */
+    .seg-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--sub-bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .seg-btn.active.short { background: var(--red); color: #fff; }
+    .seg-btn.active.long { background: var(--green); color: #fff; }
+
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--card-border);
+      background: var(--sub-bg);
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .lev-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .lev-btn {
+      border: 1px solid var(--card-border);
+      background: var(--sub-bg);
+      color: var(--text-main);
+      border-radius: 9px;
+      padding: 7px 0;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lev-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .res-box {
+      background: var(--sub-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .res-box.highlight {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .warn-banner {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 11px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* AI & Events */
+    .ai-output {
+      background: var(--sub-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
+    .event-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--sub-bg);
+      border: 1px solid var(--card-border);
+      margin-bottom: 8px;
+    }
+
+    .event-item:last-child { margin-bottom: 0; }
+
+    .countdown {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tab screens */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-icon { font-size: 17px; line-height: 1; }
+  </style>
+</head>
+<body data-theme="silver">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="btc-badge">₿</div>
+        <div>
+          <div class="brand-title">BTC Futures Pro</div>
+          <div class="brand-sub">
+            <span id="conn-dot" class="dot"></span>
+            <span id="conn-text">Bybit Perp • Live</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-btn" title="Сменить светлый фон">
+          <span class="theme-swatch" id="theme-swatch"></span>
+          <span id="theme-name">Металлик</span>
+        </button>
+        <button class="icon-btn" id="refresh-btn" title="Обновить котировки">↻</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: MARKET -->
+    <div id="screen-market" class="screen active">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">BTCUSDT Perpetual (Bybit)</span>
+          <span id="day-change" class="pill pill-red">-0.70%</span>
+        </div>
+        <div class="price-row">
+          <div class="price-big" id="btc-price">$43,989.0</div>
+          <span class="pill pill-accent" id="trend-badge">Нисходящий 4H</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-lbl">Mark Price</div>
+            <div class="metric-val" id="mark-price">$43,985.5</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Funding (8ч)</div>
+            <div class="metric-val" id="funding-rate">+0.0028%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Open Interest</div>
+            <div class="metric-val" id="open-interest">$34.45B</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="btc-chart" width="420" height="145"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Ключевые уровни (1H – 4H)</span>
+          <span class="pill pill-amber">S/R Зоны</span>
+        </div>
+        <div class="levels-list">
+          <div class="level-item">
+            <span>🔴 R2 (Сильное сопротивление)</span>
+            <span class="level-price" id="lvl-r2">$45,150</span>
+          </div>
+          <div class="level-item">
+            <span>🟠 R1 (Зона продаж / отката)</span>
+            <span class="level-price" id="lvl-r1">$44,250</span>
+          </div>
+          <div class="level-item">
+            <span>🟢 S1 (Ключевая поддержка)</span>
+            <span class="level-price" id="lvl-s1">$43,600</span>
+          </div>
+          <div class="level-item">
+            <span>🔵 S2 (Цель пробоя / TP2)</span>
+            <span class="level-price" id="lvl-s2">$42,835</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Торговые сетапы по тренду</span>
+          <span class="pill pill-accent">Isolated 3x</span>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-head">
+            <span class="pill pill-red">SHORT • Основной (от R1)</span>
+            <strong style="font-size:12px;color:var(--green)">R:R 1 : 2.2</strong>
+          </div>
+          <div class="setup-grid">
+            <div class="setup-cell"><span>Вход</span><strong id="s-entry">$44,220</strong></div>
+            <div class="setup-cell"><span>Stop Loss</span><strong id="s-sl" style="color:var(--red)">$44,850</strong></div>
+            <div class="setup-cell"><span>TP1 / TP2</span><strong id="s-tp" style="color:var(--green)">$43,600 / $42,850</strong></div>
+          </div>
+          <button class="btn-primary short" onclick="applySetup('short')">Перенести Short в калькулятор →</button>
+        </div>
+
+        <div class="setup-card">
+          <div class="setup-head">
+            <span class="pill pill-green">LONG • Отбой от S1</span>
+            <strong style="font-size:12px;color:var(--green)">R:R 1 : 2.1</strong>
+          </div>
+          <div class="setup-grid">
+            <div class="setup-cell"><span>Вход</span><strong id="l-entry">$43,620</strong></div>
+            <div class="setup-cell"><span>Stop Loss</span><strong id="l-sl" style="color:var(--red)">$43,050</strong></div>
+            <div class="setup-cell"><span>TP1 / TP2</span><strong id="l-tp" style="color:var(--green)">$44,250 / $44,850</strong></div>
+          </div>
+          <button class="btn-primary long" onclick="applySetup('long')">Перенести Long в калькулятор →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: CALCULATOR -->
+    <div id="screen-calc" class="screen">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Калькулятор риска и плеча</span>
+          <span class="pill pill-accent" id="calc-mode-badge">SHORT • Isolated</span>
+        </div>
+
+        <div class="seg-control">
+          <button id="side-short" class="seg-btn active short" onclick="setSide('short')">SHORT (Шорт)</button>
+          <button id="side-long" class="seg-btn" onclick="setSide('long')">LONG (Лонг)</button>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <div class="field-label"><span>Депозит (USDT)</span></div>
+            <input type="number" id="inp-deposit" class="input-box" value="3000" step="100" oninput="recalc()" />
+          </div>
+          <div class="field-group">
+            <div class="field-label">
+              <span>Риск: <strong id="risk-pct-lbl">1.7%</strong></span>
+              <strong id="risk-usd-lbl" style="color:var(--red)">$51.00</strong>
+            </div>
+            <input type="range" id="inp-risk" min="0.5" max="5.0" step="0.1" value="1.7" oninput="recalc()" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label"><span>Кредитное плечо (Isolated)</span><strong id="lev-lbl">3x</strong></div>
+          <div class="lev-pills">
+            <button class="lev-btn" data-lev="1" onclick="setLev(1)">1x</button>
+            <button class="lev-btn" data-lev="2" onclick="setLev(2)">2x</button>
+            <button class="lev-btn active" data-lev="3" onclick="setLev(3)">3x</button>
+            <button class="lev-btn" data-lev="5" onclick="setLev(5)">5x</button>
+            <button class="lev-btn" data-lev="10" onclick="setLev(10)">10x</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <div class="field-label"><span>Цена входа ($)</span></div>
+            <input type="number" id="inp-entry" class="input-box" value="44220" step="10" oninput="recalc()" />
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span>Stop Loss ($)</span></div>
+            <input type="number" id="inp-sl" class="input-box" value="44850" step="10" oninput="recalc()" />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0">
+          <div class="field-label"><span>Take Profit ($)</span></div>
+          <input type="number" id="inp-tp" class="input-box" value="42850" step="10" oninput="recalc()" />
+        </div>
+
+        <div class="result-grid">
+          <div class="res-box highlight">
+            <div class="metric-lbl">Объём ордера (Order Qty)</div>
+            <div class="metric-val" id="res-btc">0.081 BTC</div>
+          </div>
+          <div class="res-box">
+            <div class="metric-lbl">Номинал позиции</div>
+            <div class="metric-val" id="res-notional">$3,580 USDT</div>
+          </div>
+          <div class="res-box">
+            <div class="metric-lbl">Маржа (при плече)</div>
+            <div class="metric-val" id="res-margin">$1,193.33</div>
+          </div>
+          <div class="res-box">
+            <div class="metric-lbl">Свободный резерв</div>
+            <div class="metric-val" id="res-free">$1,806.67</div>
+          </div>
+          <div class="res-box">
+            <div class="metric-lbl">Цена ликвидации (~)</div>
+            <div class="metric-val" id="res-liq" style="color:var(--red)">$58,738</div>
+          </div>
+          <div class="res-box">
+            <div class="metric-lbl">Потенц. профит / R:R</div>
+            <div class="metric-val" id="res-profit" style="color:var(--green)">+$110.9 (1:2.2)</div>
+          </div>
+        </div>
+
+        <div id="liq-warning" class="warn-banner">
+          ⚠️ Внимание: Stop Loss находится дальше цены ликвидации при текущем плече! Уменьшите плечо или сузьте стоп.
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: AI ANALYSIS -->
+    <div id="screen-ai" class="screen">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">AI-Бриф трейдера (Gemini 3 Flash)</span>
+          <span class="pill pill-accent">Авто-контекст</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;">
+          Анализирует текущую цену BTCUSDT, ставку финансирования, уровни и ваш профиль риска.
+        </p>
+
+        <div class="field-group">
+          <div class="field-label"><span>Ключ Gemini API (сохраняется на iPhone)</span></div>
+          <input type="password" id="inp-apikey" class="input-box" placeholder="Вставьте AIzaSy... (для работы вне чата)" oninput="saveApiKey()" />
+        </div>
+
+        <button class="btn-primary" id="run-ai-btn" onclick="runAiAnalysis()">✨ Сформировать торговый план</button>
+
+        <div id="ai-result" class="ai-output">Нажмите «Сформировать торговый план», чтобы получить актуальный разбор точек входа и рисков по текущему рынку.</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: EVENTS -->
+    <div id="screen-events" class="screen">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Таймеры волатильности (Вьетнам ICT)</span>
+          <span class="pill pill-accent" id="ict-clock">--:--:--</span>
+        </div>
+
+        <div class="event-item">
+          <div>
+            <div style="font-size:13px;font-weight:700;">🇺🇸 Премаркет США</div>
+            <div style="font-size:11px;color:var(--text-soft);">20:30 ICT (13:30 UTC) — первые объёмы</div>
+          </div>
+          <div class="countdown" id="cd-premarket">--:--:--</div>
+        </div>
+
+        <div class="event-item">
+          <div>
+            <div style="font-size:13px;font-weight:700;">🔔 Открытие NYSE / NASDAQ</div>
+            <div style="font-size:11px;color:var(--text-soft);">21:30 ICT (14:30 UTC) — пик импульсов</div>
+          </div>
+          <div class="countdown" id="cd-nyse">--:--:--</div>
+        </div>
+
+        <div class="event-item">
+          <div>
+            <div style="font-size:13px;font-weight:700;">🕯 Закрытие дневной свечи (1D)</div>
+            <div style="font-size:11px;color:var(--text-soft);">07:00 ICT (00:00 UTC)</div>
+          </div>
+          <div class="countdown" id="cd-daily">--:--:--</div>
+        </div>
+
+        <div class="event-item">
+          <div>
+            <div style="font-size:13px;font-weight:700;">💸 Списание Funding Rate (Bybit)</div>
+            <div style="font-size:11px;color:var(--text-soft);">Каждые 8 часов (07:00 / 15:00 / 23:00 ICT)</div>
+          </div>
+          <div class="countdown" id="cd-funding">--:--:--</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Макро-драйверы волатильности BTC</span>
+        </div>
+        <div class="levels-list">
+          <div class="level-item">
+            <span>🏛 Риторика ФРС и ставка</span>
+            <span class="pill pill-red">Высокий риск</span>
+          </div>
+          <div class="level-item">
+            <span>📊 Инфляция США (CPI / PPI)</span>
+            <span class="pill pill-red">Высокий риск</span>
+          </div>
+          <div class="level-item">
+            <span>🏦 Потоки в спотовые BTC-ETF</span>
+            <span class="pill pill-amber">Средний риск</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" onclick="switchTab('market', this)">
+        <span class="nav-icon">📈</span>
+        <span>Рынок</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('calc', this)">
+        <span class="nav-icon">🧮</span>
+        <span>Калькулятор</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('ai', this)">
+        <span class="nav-icon">✨</span>
+        <span>AI-Анализ</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('events', this)">
+        <span class="nav-icon">⏱</span>
+        <span>События</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const THEMES = [
+      { id: 'silver', name: 'Металлик', meta: '#e2e6ec', swatch: 'linear-gradient(135deg,#f1f5f9,#cbd5e1)' },
+      { id: 'milk', name: 'Молочный', meta: '#f6f1e7', swatch: 'linear-gradient(135deg,#fdfbf7,#ede5d8)' },
+      { id: 'white', name: 'Белый', meta: '#ffffff', swatch: '#ffffff' },
+      { id: 'blue', name: 'Голубой', meta: '#dbeafe', swatch: 'linear-gradient(135deg,#eff6ff,#bfdbfe)' }
+    ];
+
+    let state = {
+      themeIdx: 0,
+      side: 'short',
+      lev: 3,
+      price: 43989.0,
+      mark: 43985.5,
+      funding: 0.0028,
+      oiUsd: 34.45,
+      changePct: -0.70,
+      candles: [44680, 44540, 44390, 44210, 44310, 44050, 43820, 43690, 43630, 43750, 43920, 43989],
+      r1: 44250,
+      r2: 45150,
+      s1: 43600,
+      s2: 42835
+    };
+
+    function loadSaved() {
+      try {
+        const savedTheme = localStorage.getItem('btc_theme');
+        if (savedTheme) {
+          const idx = THEMES.findIndex(t => t.id === savedTheme);
+          if (idx >= 0) state.themeIdx = idx;
+        }
+        const dep = localStorage.getItem('btc_deposit');
+        const risk = localStorage.getItem('btc_risk');
+        const lev = localStorage.getItem('btc_lev');
+        const key = localStorage.getItem('btc_gemini_key');
+        if (dep) document.getElementById('inp-deposit').value = dep;
+        if (risk) document.getElementById('inp-risk').value = risk;
+        if (lev) state.lev = Number(lev) || 3;
+        if (key) document.getElementById('inp-apikey').value = key;
+      } catch (e) {}
+      applyTheme();
+      setLev(state.lev, true);
+    }
+
+    function applyTheme() {
+      const t = THEMES[state.themeIdx];
+      document.body.setAttribute('data-theme', t.id);
+      document.getElementById('theme-name').textContent = t.name;
+      document.getElementById('theme-swatch').style.background = t.swatch;
+      document.getElementById('theme-color-meta').setAttribute('content', t.meta);
+      try { localStorage.setItem('btc_theme', t.id); } catch (e) {}
+      drawChart();
+    }
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      state.themeIdx = (state.themeIdx + 1) % THEMES.length;
+      applyTheme();
+    });
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('screen-' + tab).classList.add('active');
+      btn.classList.add('active');
+      if (tab === 'market') drawChart();
+    }
+
+    async function fetchBybitData() {
+      const dot = document.getElementById('conn-dot');
+      const txt = document.getElementById('conn-text');
+      try {
+        const [tickerRes, klineRes] = await Promise.all([
+          fetch('https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT'),
+          fetch('https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=60&limit=16')
+        ]);
+        const tickerJson = await tickerRes.json();
+        const klineJson = await klineRes.json();
+
+        if (tickerJson.retCode === 0 && tickerJson.result.list.length) {
+          const item = tickerJson.result.list[0];
+          state.price = parseFloat(item.lastPrice);
+          state.mark = parseFloat(item.markPrice);
+          state.funding = parseFloat(item.fundingRate) * 100;
+          state.oiUsd = (parseFloat(item.openInterestValue) / 1e9);
+          state.changePct = parseFloat(item.price24hPcnt) * 100;
+        }
+
+        if (klineJson.retCode === 0 && klineJson.result.list.length) {
+          const list = klineJson.result.list.slice().reverse();
+          state.candles = list.map(c => parseFloat(c[4]));
+          const highs = list.map(c => parseFloat(c[2]));
+          const lows = list.map(c => parseFloat(c[3]));
+          const maxH = Math.max(...highs);
+          const minL = Math.min(...lows);
+          state.r1 = Math.round((state.price + maxH) / 2);
+          state.r2 = Math.round(maxH * 1.006);
+          state.s1 = Math.round(minL);
+          state.s2 = Math.round(minL * 0.986);
+        }
+
+        dot.classList.remove('demo');
+        txt.textContent = 'Bybit Perp • Live';
+      } catch (err) {
+        dot.classList.add('demo');
+        txt.textContent = 'Bybit Perp • Snapshot';
+      }
+      renderMarket();
+    }
+
+    function renderMarket() {
+      const fmt = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const fmtInt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+      document.getElementById('btc-price').textContent = fmt(state.price);
+      document.getElementById('mark-price').textContent = fmt(state.mark);
+      document.getElementById('funding-rate').textContent = (state.funding >= 0 ? '+' : '') + state.funding.toFixed(4) + '%';
+      document.getElementById('open-interest').textContent = '$' + state.oiUsd.toFixed(2) + 'B';
+
+      const chEl = document.getElementById('day-change');
+      chEl.textContent = (state.changePct >= 0 ? '+' : '') + state.changePct.toFixed(2) + '%';
+      chEl.className = 'pill ' + (state.changePct >= 0 ? 'pill-green' : 'pill-red');
+
+      document.getElementById('lvl-r2').textContent = fmtInt(state.r2);
+      document.getElementById('lvl-r1').textContent = fmtInt(state.r1);
+      document.getElementById('lvl-s1').textContent = fmtInt(state.s1);
+      document.getElementById('lvl-s2').textContent = fmtInt(state.s2);
+
+      // Update setups dynamically around live levels
+      const sEntry = Math.round(state.r1 - 30);
+      const sSl = Math.round(state.r1 + 600);
+      const sTp1 = Math.round(state.s1);
+      const sTp2 = Math.round(state.s2);
+      document.getElementById('s-entry').textContent = fmtInt(sEntry);
+      document.getElementById('s-sl').textContent = fmtInt(sSl);
+      document.getElementById('s-tp').textContent = fmtInt(sTp1) + ' / ' + fmtInt(sTp2);
+
+      const lEntry = Math.round(state.s1 + 20);
+      const lSl = Math.round(state.s1 - 550);
+      const lTp1 = Math.round(state.r1);
+      const lTp2 = Math.round(state.r2);
+      document.getElementById('l-entry').textContent = fmtInt(lEntry);
+      document.getElementById('l-sl').textContent = fmtInt(lSl);
+      document.getElementById('l-tp').textContent = fmtInt(lTp1) + ' / ' + fmtInt(lTp2);
+
+      drawChart();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById('btc-chart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const data = state.candles;
+      const min = Math.min(...data, state.s1) * 0.998;
+      const max = Math.max(...data, state.r1) * 1.002;
+      const range = max - min || 1;
+
+      const styles = getComputedStyle(document.body);
+      const lineColor = styles.getPropertyValue('--chart-line').trim() || '#0284c7';
+      const fillColor = styles.getPropertyValue('--chart-fill').trim() || 'rgba(2,132,199,0.15)';
+      const gridColor = styles.getPropertyValue('--chart-grid').trim() || 'rgba(100,116,139,0.18)';
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid lines
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const y = (h / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      const toY = val => h - 12 - ((val - min) / range) * (h - 24);
+      const stepX = (w - 16) / (data.length - 1);
+
+      // R1 and S1 dashed markers
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(220,38,38,0.55)';
+      ctx.beginPath();
+      ctx.moveTo(0, toY(state.r1));
+      ctx.lineTo(w, toY(state.r1));
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(5,150,105,0.55)';
+      ctx.beginPath();
+      ctx.moveTo(0, toY(state.s1));
+      ctx.lineTo(w, toY(state.s1));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Price area & line
+      ctx.beginPath();
+      data.forEach((v, idx) => {
+        const x = 8 + idx * stepX;
+        const y = toY(v);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.lineTo(8 + (data.length - 1) * stepX, h);
+      ctx.lineTo(8, h);
+      ctx.closePath();
+      ctx.fillStyle = fillColor;
+      ctx.fill();
+
+      // Last point dot
+      const lastX = 8 + (data.length - 1) * stepX;
+      const lastY = toY(data[data.length - 1]);
+      ctx.beginPath();
+      ctx.arc(lastX, lastY, 4, 0, Math.PI * 2);
+      ctx.fillStyle = lineColor;
+      ctx.fill();
+    }
+
+    function applySetup(side) {
+      setSide(side);
+      if (side === 'short') {
+        document.getElementById('inp-entry').value = Math.round(state.r1 - 30);
+        document.getElementById('inp-sl').value = Math.round(state.r1 + 600);
+        document.getElementById('inp-tp').value = Math.round(state.s2);
+      } else {
+        document.getElementById('inp-entry').value = Math.round(state.s1 + 20);
+        document.getElementById('inp-sl').value = Math.round(state.s1 - 550);
+        document.getElementById('inp-tp').value = Math.round(state.r2);
+      }
+      recalc();
+      switchTab('calc', document.querySelectorAll('.nav-btn')[1]);
+    }
+
+    function setSide(side) {
+      state.side = side;
+      document.getElementById('side-short').className = 'seg-btn' + (side === 'short' ? ' active short' : '');
+      document.getElementById('side-long').className = 'seg-btn' + (side === 'long' ? ' active long' : '');
+      document.getElementById('calc-mode-badge').textContent = (side === 'short' ? 'SHORT' : 'LONG') + ' • Isolated';
+      recalc();
+    }
+
+    function setLev(lev, silent) {
+      state.lev = lev;
+      document.getElementById('lev-lbl').textContent = lev + 'x';
+      document.querySelectorAll('.lev-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.lev) === lev);
+      });
+      try { localStorage.setItem('btc_lev', lev); } catch (e) {}
+      if (!silent) recalc();
+    }
+
+    function recalc() {
+      const deposit = Math.max(10, parseFloat(document.getElementById('inp-deposit').value) || 3000);
+      const riskPct = parseFloat(document.getElementById('inp-risk').value) || 1.7;
+      const entry = parseFloat(document.getElementById('inp-entry').value) || 44220;
+      const sl = parseFloat(document.getElementById('inp-sl').value) || 44850;
+      const tp = parseFloat(document.getElementById('inp-tp').value) || 42850;
+
+      try {
+        localStorage.setItem('btc_deposit', deposit);
+        localStorage.setItem('btc_risk', riskPct);
+      } catch (e) {}
+
+      const riskUsd = deposit * (riskPct / 100);
+      document.getElementById('risk-pct-lbl').textContent = riskPct.toFixed(1) + '%';
+      document.getElementById('risk-usd-lbl').textContent = '$' + riskUsd.toFixed(2);
+
+      const stopDist = Math.abs(entry - sl) || 1;
+      const qtyBtc = riskUsd / stopDist;
+      const notional = qtyBtc * entry;
+      const margin = notional / state.lev;
+      const free = deposit - margin;
+
+      const liqPrice = state.side === 'short'
+        ? entry * (1 + (1 / state.lev) - 0.005)
+        : entry * (1 - (1 / state.lev) + 0.005);
+
+      const tpDist = state.side === 'short' ? (entry - tp) : (tp - entry);
+      const profitUsd = qtyBtc * tpDist;
+      const rr = tpDist / stopDist;
+
+      document.getElementById('res-btc').textContent = qtyBtc.toFixed(3) + ' BTC';
+      document.getElementById('res-notional').textContent = '$' + Math.round(notional).toLocaleString('en-US') + ' USDT';
+      document.getElementById('res-margin').textContent = '$' + margin.toFixed(2);
+      document.getElementById('res-free').textContent = (free >= 0 ? '$' : '-$') + Math.abs(free).toFixed(2);
+      document.getElementById('res-liq').textContent = '$' + Math.round(Math.max(0, liqPrice)).toLocaleString('en-US');
+      document.getElementById('res-profit').textContent = (profitUsd >= 0 ? '+$' : '-$') + Math.abs(profitUsd).toFixed(1) + ' (1:' + Math.max(0, rr).toFixed(1) + ')';
+
+      const badLiq = (state.side === 'short' && sl >= liqPrice) || (state.side === 'long' && sl <= liqPrice) || margin > deposit;
+      document.getElementById('liq-warning').style.display = badLiq ? 'block' : 'none';
+    }
+
+    function saveApiKey() {
+      try {
+        localStorage.setItem('btc_gemini_key', document.getElementById('inp-apikey').value.trim());
+      } catch (e) {}
+    }
+
+    async function runAiAnalysis() {
+      const out = document.getElementById('ai-result');
+      const btn = document.getElementById('run-ai-btn');
+      const key = document.getElementById('inp-apikey').value.trim();
+
+      const dep = document.getElementById('inp-deposit').value;
+      const risk = document.getElementById('inp-risk').value;
+
+      if (!key) {
+        out.textContent =
+          `📊 Сводка по текущим параметрам (локальный режим):\n` +
+          `• Цена BTCUSDT: $${state.price.toFixed(1)} | Funding: ${state.funding.toFixed(4)}%\n` +
+          `• Сопротивление R1: $${state.r1} | Поддержка S1: $${state.s1}\n` +
+          `• Профиль риска: депозит $${dep}, риск ${risk}% ($${(dep * risk / 100).toFixed(1)}), плечо ${state.lev}x Isolated.\n\n` +
+          `💡 Для живого AI-разбора от Gemini вставьте бесплатный ключ Google AI Studio (AIzaSy...) в поле выше.`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Анализирую рынок...';
+      out.textContent = 'Запрашиваю свежий торговый план у Gemini...';
+
+      const prompt = `Ты профессиональный риск-менеджер крипто-фьючерсов Bybit BTCUSDT. Дай краткий, конкретный торговый бриф на русском языке (без воды, 5-6 строк):
+Текущая цена BTCUSDT: $${state.price.toFixed(1)}, изменение 24ч: ${state.changePct.toFixed(2)}%, Funding Rate: ${state.funding.toFixed(4)}%, Open Interest: $${state.oiUsd.toFixed(2)}B.
+Уровни: R2=$${state.r2}, R1=$${state.r1}, S1=$${state.s1}, S2=$${state.s2}.
+Профиль трейдера: депозит $${dep}, риск на сделку ${risk}% ($${(dep * risk / 100).toFixed(1)}), плечо ${state.lev}x Isolated.
+Укажи приоритетное направление (Short или Long), точную зону входа, Stop Loss, Take Profit и главный риск ближайших часов.`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            tools: [{ google_search: {} }]
+          })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || 'Не удалось получить ответ от API. Проверьте ключ.';
+        out.textContent = text;
+      } catch (e) {
+        out.textContent = 'Ошибка соединения с Gemini API. Проверьте интернет или правильность ключа.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Сформировать торговый план';
+      }
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const ict = new Date(utcMs + 7 * 3600000);
+
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('ict-clock').textContent = `${pad(ict.getHours())}:${pad(ict.getMinutes())}:${pad(ict.getSeconds())} ICT`;
+
+      function timeToTarget(targetHours) {
+        let bestDiff = Infinity;
+        for (const h of targetHours) {
+          const t = new Date(ict);
+          t.setHours(Math.floor(h), Math.round((h % 1) * 60), 0, 0);
+          let diff = t - ict;
+          if (diff <= 0) diff += 86400000;
+          if (diff < bestDiff) bestDiff = diff;
+        }
+        const hrs = Math.floor(bestDiff / 3600000);
+        const mins = Math.floor((bestDiff % 3600000) / 60000);
+        const secs = Math.floor((bestDiff % 60000) / 1000);
+        return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      }
+
+      document.getElementById('cd-premarket').textContent = timeToTarget([20.5]);
+      document.getElementById('cd-nyse').textContent = timeToTarget([21.5]);
+      document.getElementById('cd-daily').textContent = timeToTarget([7]);
+      document.getElementById('cd-funding').textContent = timeToTarget([7, 15, 23]);
+    }
+
+    document.getElementById('refresh-btn').addEventListener('click', fetchBybitData);
+
+    loadSaved();
+    recalc();
+    renderMarket();
+    fetchBybitData();
+    updateClocks();
+    setInterval(updateClocks, 1000);
+    setInterval(fetchBybitData, 30000);
+  </script>
+</body>
+</html>
