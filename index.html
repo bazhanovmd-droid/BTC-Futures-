@@ -1,7 +1,24 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%231e2430'/><text x='90' y='125' font-size='105' font-family='Arial,sans-serif' font-weight='bold' fill='%23f59e0b' text-anchor='middle'>₿</text></svg>">
+  <link id="ios-icon" rel="apple-touch-icon" sizes="180x180">
+  <script>
+    (function(){
+      try {
+        var c = document.createElement('canvas');
+        c.width = c.height = 180;
+        var x = c.getContext('2d');
+        x.fillStyle = '#1e2430';
+        x.fillRect(0, 0, 180, 180);
+        x.fillStyle = '#f59e0b';
+        x.font = 'bold 104px -apple-system, Arial, sans-serif';
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        x.fillText('₿', 90, 96);
+        document.getElementById('ios-icon').href = c.toDataURL('image/png');
+      } catch (e) {}
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -646,12 +663,12 @@
         <div class="setup-card">
           <div class="setup-head">
             <span class="pill pill-red">SHORT • Основной (от R1)</span>
-            <strong style="font-size:12px;color:var(--green)">R:R 1 : 2.2</strong>
+            <strong id="s-rr" style="font-size:12px;color:var(--green)">R:R 1 : 1.0</strong>
           </div>
           <div class="setup-grid">
             <div class="setup-cell"><span>Вход</span><strong id="s-entry">$44,220</strong></div>
-            <div class="setup-cell"><span>Stop Loss</span><strong id="s-sl" style="color:var(--red)">$44,850</strong></div>
-            <div class="setup-cell"><span>TP1 / TP2</span><strong id="s-tp" style="color:var(--green)">$43,600 / $42,850</strong></div>
+            <div class="setup-cell"><span>Stop Loss (+буфер)</span><strong id="s-sl" style="color:var(--red)">$46,053</strong></div>
+            <div class="setup-cell"><span>TP1 / TP2</span><strong id="s-tp" style="color:var(--green)">$43,600 / $42,835</strong></div>
           </div>
           <button class="btn-primary short" onclick="applySetup('short')">Перенести Short в калькулятор →</button>
         </div>
@@ -659,12 +676,12 @@
         <div class="setup-card">
           <div class="setup-head">
             <span class="pill pill-green">LONG • Отбой от S1</span>
-            <strong style="font-size:12px;color:var(--green)">R:R 1 : 2.1</strong>
+            <strong id="l-rr" style="font-size:12px;color:var(--green)">R:R 1 : 1.0</strong>
           </div>
           <div class="setup-grid">
             <div class="setup-cell"><span>Вход</span><strong id="l-entry">$43,620</strong></div>
-            <div class="setup-cell"><span>Stop Loss</span><strong id="l-sl" style="color:var(--red)">$43,050</strong></div>
-            <div class="setup-cell"><span>TP1 / TP2</span><strong id="l-tp" style="color:var(--green)">$44,250 / $44,850</strong></div>
+            <div class="setup-cell"><span>Stop Loss (-буфер)</span><strong id="l-sl" style="color:var(--red)">$41,978</strong></div>
+            <div class="setup-cell"><span>TP1 / TP2</span><strong id="l-tp" style="color:var(--green)">$44,250 / $45,150</strong></div>
           </div>
           <button class="btn-primary long" onclick="applySetup('long')">Перенести Long в калькулятор →</button>
         </div>
@@ -716,31 +733,31 @@
           </div>
           <div class="field-group">
             <div class="field-label"><span>Stop Loss ($)</span></div>
-            <input type="number" id="inp-sl" class="input-box" value="44850" step="10" oninput="recalc()" />
+            <input type="number" id="inp-sl" class="input-box" value="46053" step="10" oninput="recalc()" />
           </div>
         </div>
 
         <div class="field-group" style="margin-bottom:0">
           <div class="field-label"><span>Take Profit ($)</span></div>
-          <input type="number" id="inp-tp" class="input-box" value="42850" step="10" oninput="recalc()" />
+          <input type="number" id="inp-tp" class="input-box" value="42835" step="10" oninput="recalc()" />
         </div>
 
         <div class="result-grid">
           <div class="res-box highlight">
             <div class="metric-lbl">Объём ордера (Order Qty)</div>
-            <div class="metric-val" id="res-btc">0.081 BTC</div>
+            <div class="metric-val" id="res-btc">0.028 BTC</div>
           </div>
           <div class="res-box">
             <div class="metric-lbl">Номинал позиции</div>
-            <div class="metric-val" id="res-notional">$3,580 USDT</div>
+            <div class="metric-val" id="res-notional">$1,230 USDT</div>
           </div>
           <div class="res-box">
             <div class="metric-lbl">Маржа (при плече)</div>
-            <div class="metric-val" id="res-margin">$1,193.33</div>
+            <div class="metric-val" id="res-margin">$410.00</div>
           </div>
           <div class="res-box">
             <div class="metric-lbl">Свободный резерв</div>
-            <div class="metric-val" id="res-free">$1,806.67</div>
+            <div class="metric-val" id="res-free">$2,590.00</div>
           </div>
           <div class="res-box">
             <div class="metric-lbl">Цена ликвидации (~)</div>
@@ -748,7 +765,7 @@
           </div>
           <div class="res-box">
             <div class="metric-lbl">Потенц. профит / R:R</div>
-            <div class="metric-val" id="res-profit" style="color:var(--green)">+$110.9 (1:2.2)</div>
+            <div class="metric-val" id="res-profit" style="color:var(--green)">+$38.5 (1:0.8)</div>
           </div>
         </div>
 
@@ -889,6 +906,32 @@
       s2: 42835
     };
 
+    // Единый расчёт безопасных сетапов (вынос стопа за R2/S2 + минимум 2.5% от точки входа)
+    function getSafeSetups() {
+      const sEntry = Math.round(state.r1 - 30);
+      const sSlByR2 = state.r2 * 1.02;         // +2.0% выше R2 (буфер под сбор ликвидности)
+      const sSlMin = sEntry * 1.025;           // минимум +2.5% от точки входа
+      const sSl = Math.round(Math.max(sSlByR2, sSlMin));
+      const sTp1 = Math.round(state.s1);
+      const sTp2 = Math.round(state.s2);
+      const sRisk = Math.max(1, sSl - sEntry);
+      const sRr = Math.max(0, (sEntry - sTp2) / sRisk);
+
+      const lEntry = Math.round(state.s1 + 20);
+      const lSlByS2 = state.s2 * 0.98;         // -2.0% ниже S2 (буфер под сбор ликвидности)
+      const lSlMin = lEntry * 0.975;           // минимум -2.5% от точки входа
+      const lSl = Math.round(Math.min(lSlByS2, lSlMin));
+      const lTp1 = Math.round(state.r1);
+      const lTp2 = Math.round(state.r2);
+      const lRisk = Math.max(1, lEntry - lSl);
+      const lRr = Math.max(0, (lTp2 - lEntry) / lRisk);
+
+      return {
+        short: { entry: sEntry, sl: sSl, tp1: sTp1, tp2: sTp2, rr: sRr },
+        long: { entry: lEntry, sl: lSl, tp1: lTp1, tp2: lTp2, rr: lRr }
+      };
+    }
+
     function loadSaved() {
       try {
         const savedTheme = localStorage.getItem('btc_theme');
@@ -992,22 +1035,17 @@
       document.getElementById('lvl-s1').textContent = fmtInt(state.s1);
       document.getElementById('lvl-s2').textContent = fmtInt(state.s2);
 
-      // Update setups dynamically around live levels
-      const sEntry = Math.round(state.r1 - 30);
-      const sSl = Math.round(state.r1 + 600);
-      const sTp1 = Math.round(state.s1);
-      const sTp2 = Math.round(state.s2);
-      document.getElementById('s-entry').textContent = fmtInt(sEntry);
-      document.getElementById('s-sl').textContent = fmtInt(sSl);
-      document.getElementById('s-tp').textContent = fmtInt(sTp1) + ' / ' + fmtInt(sTp2);
+      const setups = getSafeSetups();
 
-      const lEntry = Math.round(state.s1 + 20);
-      const lSl = Math.round(state.s1 - 550);
-      const lTp1 = Math.round(state.r1);
-      const lTp2 = Math.round(state.r2);
-      document.getElementById('l-entry').textContent = fmtInt(lEntry);
-      document.getElementById('l-sl').textContent = fmtInt(lSl);
-      document.getElementById('l-tp').textContent = fmtInt(lTp1) + ' / ' + fmtInt(lTp2);
+      document.getElementById('s-entry').textContent = fmtInt(setups.short.entry);
+      document.getElementById('s-sl').textContent = fmtInt(setups.short.sl);
+      document.getElementById('s-tp').textContent = fmtInt(setups.short.tp1) + ' / ' + fmtInt(setups.short.tp2);
+      document.getElementById('s-rr').textContent = 'R:R 1 : ' + setups.short.rr.toFixed(1);
+
+      document.getElementById('l-entry').textContent = fmtInt(setups.long.entry);
+      document.getElementById('l-sl').textContent = fmtInt(setups.long.sl);
+      document.getElementById('l-tp').textContent = fmtInt(setups.long.tp1) + ' / ' + fmtInt(setups.long.tp2);
+      document.getElementById('l-rr').textContent = 'R:R 1 : ' + setups.long.rr.toFixed(1);
 
       drawChart();
     }
@@ -1096,15 +1134,11 @@
 
     function applySetup(side) {
       setSide(side);
-      if (side === 'short') {
-        document.getElementById('inp-entry').value = Math.round(state.r1 - 30);
-        document.getElementById('inp-sl').value = Math.round(state.r1 + 600);
-        document.getElementById('inp-tp').value = Math.round(state.s2);
-      } else {
-        document.getElementById('inp-entry').value = Math.round(state.s1 + 20);
-        document.getElementById('inp-sl').value = Math.round(state.s1 - 550);
-        document.getElementById('inp-tp').value = Math.round(state.r2);
-      }
+      const setups = getSafeSetups();
+      const s = side === 'short' ? setups.short : setups.long;
+      document.getElementById('inp-entry').value = s.entry;
+      document.getElementById('inp-sl').value = s.sl;
+      document.getElementById('inp-tp').value = s.tp2;
       recalc();
       switchTab('calc', document.querySelectorAll('.nav-btn')[1]);
     }
@@ -1131,8 +1165,8 @@
       const deposit = Math.max(10, parseFloat(document.getElementById('inp-deposit').value) || 3000);
       const riskPct = parseFloat(document.getElementById('inp-risk').value) || 1.7;
       const entry = parseFloat(document.getElementById('inp-entry').value) || 44220;
-      const sl = parseFloat(document.getElementById('inp-sl').value) || 44850;
-      const tp = parseFloat(document.getElementById('inp-tp').value) || 42850;
+      const sl = parseFloat(document.getElementById('inp-sl').value) || 46053;
+      const tp = parseFloat(document.getElementById('inp-tp').value) || 42835;
 
       try {
         localStorage.setItem('btc_deposit', deposit);
@@ -1200,7 +1234,7 @@
 Текущая цена BTCUSDT: $${state.price.toFixed(1)}, изменение 24ч: ${state.changePct.toFixed(2)}%, Funding Rate: ${state.funding.toFixed(4)}%, Open Interest: $${state.oiUsd.toFixed(2)}B.
 Уровни: R2=$${state.r2}, R1=$${state.r1}, S1=$${state.s1}, S2=$${state.s2}.
 Профиль трейдера: депозит $${dep}, риск на сделку ${risk}% ($${(dep * risk / 100).toFixed(1)}), плечо ${state.lev}x Isolated.
-Укажи приоритетное направление (Short или Long), точную зону входа, Stop Loss, Take Profit и главный риск ближайших часов.`;
+Укажи приоритетное направление (Short или Long), точную зону входа, Stop Loss (с запасом выше R2/ниже S2), Take Profit и главный риск ближайших часов.`;
 
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
